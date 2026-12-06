@@ -1,0 +1,619 @@
+@import 'tailwindcss';
+
+/* offbyyy: neutral gray card. The only color on screen is the color under test. */
+:root {
+  --card: #5e5e5e;
+  --card-deep: #484848;
+  --chalk: #f4f4f1;
+  --ink: #1f1f1f;
+  --line: #8c8c8c;
+  --font:
+    Bahnschrift, 'DIN Alternate', 'Avenir Next Condensed', 'Roboto Condensed',
+    'Arial Narrow', system-ui, sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--card);
+  color: var(--chalk);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* ---------- shell ---------- */
+
+.ob-shell {
+  height: 100dvh;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ob-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ob-brand {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.ob-streak {
+  font-size: 14px;
+}
+
+.ob-center {
+  height: 100dvh;
+  display: grid;
+  place-content: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+  font-size: 18px;
+}
+
+/* ---------- paint chip ---------- */
+
+.ob-chip {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 8px 0;
+  background: var(--chalk);
+  border-radius: 3px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+}
+
+.ob-field {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+.ob-swatch {
+  flex: 1;
+}
+
+.ob-hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: 24px;
+  text-align: center;
+  font-size: 24px;
+  line-height: 1.25;
+  background: var(--card-deep);
+  color: var(--chalk);
+}
+
+.ob-timer {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 6px;
+  width: 100%;
+  background: var(--chalk);
+  box-shadow: 0 0 0 1px var(--ink);
+  transform-origin: left center;
+  animation: ob-drain 2s linear forwards;
+}
+
+@keyframes ob-drain {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.ob-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 10px 2px 12px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- controls ---------- */
+
+.ob-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ob-btn {
+  width: 100%;
+  height: 52px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--chalk);
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ob-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.ob-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.ob-btn--ghost {
+  background: transparent;
+  color: var(--chalk);
+  box-shadow: inset 0 0 0 2px var(--chalk);
+}
+
+.ob-btn:focus-visible,
+.ob-slider:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.ob-note {
+  margin: 0;
+  font-size: 15px;
+  text-align: center;
+}
+
+/* ---------- slider ---------- */
+
+.ob-slider {
+  position: relative;
+  height: 46px;
+  touch-action: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.ob-slider[aria-disabled='true'] {
+  cursor: default;
+}
+
+.ob-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 15px;
+  height: 16px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.3);
+}
+
+.ob-ticks {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 34px;
+  height: 7px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--line) 0 1px,
+    transparent 1px calc(100% / 12)
+  );
+}
+
+.ob-thumb {
+  position: absolute;
+  top: 5px;
+  width: 4px;
+  height: 36px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--chalk);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.ob-mark {
+  position: absolute;
+  top: 5px;
+  width: 4px;
+  height: 36px;
+  margin-left: -2px;
+  background: var(--chalk);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.ob-mark::before,
+.ob-mark::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: var(--chalk);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.ob-mark--you::before {
+  top: -10px;
+}
+
+.ob-mark--answer::after {
+  bottom: -10px;
+}
+
+.ob-gap {
+  position: absolute;
+  top: 8px;
+  height: 5px;
+  background: var(--chalk);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+/* ---------- reveal and results ---------- */
+
+.ob-bigrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.ob-big {
+  font-size: clamp(56px, 18vw, 88px);
+  font-weight: 700;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+
+.ob-cap {
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.ob-right {
+  text-align: right;
+}
+
+.ob-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.ob-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+
+.ob-row-name {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.ob-row-score {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  grid-row: span 2;
+  align-self: center;
+}
+
+.ob-row-detail {
+  font-size: 15px;
+}
+
+.ob-meter {
+  grid-column: 1 / -1;
+  position: relative;
+  height: 10px;
+  margin-top: 8px;
+  background: var(--card-deep);
+}
+
+.ob-meter > span {
+  display: block;
+  height: 100%;
+  background: var(--chalk);
+}
+
+.ob-meter::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to right,
+    transparent 0 calc(10% - 1px),
+    var(--card-deep) calc(10% - 1px) 10%
+  );
+}
+
+.ob-foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- splash (inline feed view) ---------- */
+
+.ob-splash {
+  height: 100%;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+.ob-splash .ob-chip {
+  min-height: 70px;
+}
+
+.ob-lead {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ob-timer {
+    animation: none;
+    transform: scaleX(0);
+  }
+  .ob-btn {
+    transition: none;
+  }
+}
+
+/* ---------- pitch test ---------- */
+
+.ob-track--tone {
+  background: var(--card-deep);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.ob-ticks--tone {
+  background: repeating-linear-gradient(
+    to right,
+    var(--line) 0 1px,
+    transparent 1px calc(100% / 24)
+  );
+}
+
+.ob-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ob-readout {
+  font-size: clamp(36px, 11vw, 48px);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.ob-unit {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.ob-btn--small {
+  height: 44px;
+  font-size: 16px;
+}
+
+.ob-pulse {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--chalk);
+  animation: ob-pulse 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes ob-pulse {
+  from {
+    transform: scale(0.8);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ob-pulse {
+    animation: none;
+  }
+}
+
+/* ---------- drift, crowd, radar, polish ---------- */
+
+.ob-shell {
+  overflow-y: auto;
+}
+
+.ob-hint {
+  row-gap: 10px;
+}
+
+.ob-field--deep {
+  background: var(--card-deep);
+}
+
+.ob-field--arena {
+  background: var(--card-deep);
+  justify-content: center;
+  touch-action: none;
+}
+
+.ob-arena {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  touch-action: none;
+}
+
+.ob-a-frame {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 0.004;
+}
+
+.ob-a-mask {
+  fill: var(--card);
+}
+
+.ob-a-hatch {
+  stroke: #787878;
+  stroke-width: 0.008;
+}
+
+.ob-a-edge {
+  stroke: var(--chalk);
+  stroke-width: 0.005;
+}
+
+.ob-a-exit {
+  stroke: var(--chalk);
+  stroke-width: 0.006;
+  stroke-dasharray: 0.02 0.016;
+}
+
+.ob-a-dot {
+  fill: var(--chalk);
+  stroke: var(--ink);
+  stroke-width: 0.006;
+}
+
+.ob-a-guess {
+  fill: none;
+  stroke: var(--chalk);
+  stroke-width: 0.008;
+}
+
+.ob-a-path {
+  stroke: var(--chalk);
+  stroke-width: 0.004;
+  stroke-dasharray: 0.015 0.015;
+  opacity: 0.8;
+}
+
+.ob-a-miss {
+  stroke: var(--chalk);
+  stroke-width: 0.007;
+}
+
+.ob-ticks--tenths {
+  background: repeating-linear-gradient(
+    to right,
+    var(--line) 0 1px,
+    transparent 1px calc(100% / 10)
+  );
+}
+
+.ob-fill {
+  position: absolute;
+  left: 0;
+  top: 15px;
+  height: 16px;
+  background: var(--chalk);
+  opacity: 0.45;
+}
+
+.ob-question {
+  font-size: clamp(26px, 8vw, 34px);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.ob-btn--option {
+  height: 64px;
+  font-size: 20px;
+}
+
+.ob-radar {
+  width: 100%;
+  height: 100%;
+}
+
+.ob-r-ring {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 0.8;
+  opacity: 0.7;
+}
+
+.ob-r-shape {
+  fill: var(--chalk);
+  fill-opacity: 0.28;
+  stroke: var(--chalk);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.ob-r-dot {
+  fill: var(--chalk);
+}
+
+.ob-r-text {
+  fill: var(--chalk);
+  font-size: 13px;
+  font-family: var(--font);
+}
+
+.ob-r-score {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.ob-row--compact {
+  padding: 8px 0;
+  align-items: center;
+}
+
+.ob-row--compact .ob-row-name {
+  font-size: 17px;
+}
+
+.ob-row--compact .ob-row-score {
+  font-size: 26px;
+  grid-row: auto;
+}
+
+.ob-row--compact .ob-row-detail {
+  font-size: 14px;
+}
+
+.ob-chip:has(.ob-radar) {
+  min-height: 210px;
+}
